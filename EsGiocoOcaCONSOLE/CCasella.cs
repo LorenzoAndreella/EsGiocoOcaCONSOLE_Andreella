@@ -22,34 +22,9 @@ public class CCasella
         TipoCasella = tipoCasella;
     }
 
-    public event EventHandler? EventoOca;
-    public event EventHandler? EventoPonte;
-    public event EventHandler? EventoCasa;
-    public event EventHandler? EventoPrigione;
-    public event EventHandler? EventoLabirinto;
-    public event EventHandler? EventoScheletro;
+    public EventHandler? Evento;
     public void SopraCasella() //evoca eventi
     {
-        switch (TipoCasella)
-        {
-            case ETipoCasella.Oca:
-                EventoOca?.Invoke(this, EventArgs.Empty);
-                break;
-            case ETipoCasella.Ponte:
-                EventoPonte?.Invoke(this, EventArgs.Empty);
-                break;
-            case ETipoCasella.Casa:
-                EventoCasa?.Invoke(this, EventArgs.Empty);
-                break;
-            case ETipoCasella.Prigione:
-                EventoPrigione?.Invoke(this, EventArgs.Empty);
-                break;
-            case ETipoCasella.Labirinto:
-                EventoLabirinto?.Invoke(this, EventArgs.Empty);
-                break;
-            case ETipoCasella.Scheletro:
-                EventoScheletro?.Invoke(this, EventArgs.Empty);
-                break;
-        }
+        Evento?.Invoke(this, EventArgs.Empty);
     }
 }

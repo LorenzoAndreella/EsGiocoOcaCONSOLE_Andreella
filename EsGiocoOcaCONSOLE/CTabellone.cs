@@ -5,7 +5,7 @@ public class CTabellone
     public List<CCasella> Caselle { get; set; }
     public List<CGiocatore> Giocatori { get; set; }
     private const int celleTotali = 63;
-    private readonly Random rnd = new Random();
+    private Random rnd;
 
     private int turnoCorrente;
     private int spostamento;
@@ -24,6 +24,7 @@ public class CTabellone
         Caselle = new List<CCasella>();
         Giocatori = new List<CGiocatore>();
         Finita = false;
+        rnd = new Random();
         CreaCaselle();
     }
 
@@ -131,22 +132,22 @@ public class CTabellone
         switch (casella.TipoCasella)
         {
             case ETipoCasella.Oca:
-                casella.EventoOca += OnEventoOca;
+                casella.Evento += OnEventoOca;
                 break;
             case ETipoCasella.Ponte:
-                casella.EventoPonte += OnEventoPonte;
+                casella.Evento += OnEventoPonte;
                 break;
             case ETipoCasella.Casa:
-                casella.EventoCasa += OnEventoCasa;
+                casella.Evento += OnEventoCasa;
                 break;
             case ETipoCasella.Prigione:
-                casella.EventoPrigione += OnEventoPrigione;
+                casella.Evento += OnEventoPrigione;
                 break;
             case ETipoCasella.Labirinto:
-                casella.EventoLabirinto += OnEventoLabirinto;
+                casella.Evento += OnEventoLabirinto;
                 break;
             case ETipoCasella.Scheletro:
-                casella.EventoScheletro += OnEventoScheletro;
+                casella.Evento += OnEventoScheletro;
                 break;
         }
     }
